@@ -1,0 +1,190 @@
+/* --- Global Styles & Variables (Assuming a Dark Background) --- */
+:root {
+  --color-primary: #8a2be2; /* BlueViolet for main accent */
+  --color-secondary: #00bcd4; /* Cyan for secondary accent */
+  --color-text-dark: #1f2937; /* Dark text for light bubbles */
+  --color-text-light: #f3f4f6; /* Light text for dark bubbles */
+  --color-bg-light: #ffffff;
+  --color-bg-dark: #111827; /* Main dark background */
+  --color-bubble-user: #8a2be2;
+  --color-bubble-bot: #374151; /* Darker, sophisticated bot background */
+  --shadow-subtle: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-lift: 0 10px 15px rgba(0, 0, 0, 0.2), 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Message Container & Base Animation --- */
+.message {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0; /* More vertical spacing */
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message.user {
+  justify-content: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message.bot {
+  justify-content: flex-start;
+}
+
+/* --- Avatar Styling (Clean and Simple) --- */
+.message-avatar {
+  font-size: 24px;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: var(--shadow-subtle);
+  /* Removed complex gradient and shine animation for a cleaner look */
+}
+
+.message.bot .message-avatar {
+  background: var(--color-primary); /* Primary accent for bot */
+  color: var(--color-text-light);
+}
+
+.message.user .message-avatar {
+  background: var(--color-secondary); /* Secondary accent for user */
+  color: var(--color-text-light);
+}
+
+
+/* --- Message Content Container --- */
+.message-content {
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- User Messages (Solid Accent Color) --- */
+.message.user .message-content p {
+  background: var(--color-bubble-user);
+  color: var(--color-text-light);
+  border-radius: 18px;
+  padding: 12px 18px;
+  border-bottom-right-radius: 6px;
+  word-wrap: break-word;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  box-shadow: var(--shadow-subtle);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.message.user .message-content p:hover {
+  box-shadow: var(--shadow-lift);
+}
+
+/* --- Bot Messages (Darker, High Contrast) --- */
+.message.bot .message-content .bot-message {
+  background: var(--color-bubble-bot);
+  color: var(--color-text-light);
+  border-radius: 18px;
+  padding: 14px 20px;
+  border-bottom-left-radius: 6px;
+  word-wrap: break-word;
+  font-size: 15px;
+  line-height: 1.7;
+  box-shadow: var(--shadow-subtle);
+  transition: all 0.2s ease;
+}
+
+.message.bot .message-content .bot-message:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* --- Markdown Elements Styling in Bot Message --- */
+.bot-message p {
+  margin: 0 0 10px 0;
+  color: inherit;
+}
+
+.bot-message strong {
+  font-weight: 700;
+  color: var(--color-secondary); /* Use secondary accent for important text */
+}
+
+.bot-message code {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fca5a5; /* Light red for contrast */
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Monaco', monospace;
+  font-size: 0.9em;
+}
+
+.bot-message pre {
+  background: #1f2937; /* Even darker code block */
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 12px 0;
+  box-shadow: var(--shadow-subtle);
+}
+
+.bot-message a {
+  color: var(--color-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(0, 188, 212, 0.3); /* Subtle underline */
+  transition: border-color 0.2s ease;
+}
+
+.bot-message a:hover {
+  border-bottom-color: var(--color-secondary);
+}
+
+/* --- Lists Styling (Simplified) --- */
+.bot-message ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.bot-message ol {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.bot-message li {
+  margin-bottom: 6px;
+}
+
+/* --- Blockquote Styling (Subtle & Focused) --- */
+.bot-message blockquote {
+  border-left: 4px solid var(--color-primary);
+  padding: 12px 16px;
+  margin: 12px 0;
+  color: #a1a1aa; /* Lighter grey for quotes */
+  background: rgba(138, 43, 226, 0.1); /* Subtle primary color background */
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+}
+
+/* --- Heading Styling (Consistent Accent) --- */
+.bot-message h1, 
+.bot-message h2, 
+.bot-message h3 {
+  margin: 16px 0 8px 0;
+  color: var(--color-primary);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
