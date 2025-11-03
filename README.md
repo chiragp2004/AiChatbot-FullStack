@@ -31,31 +31,28 @@ It provides a smooth chat experience, dynamic responses, and a modern UI — des
 - dotenv for environment management
 
 ---
-
 ## 📁 Folder Structure
 
-
-
-AiChatbot/
+AiChatbot
+├─ Client
+│  └─ chat
+│     ├─ public
+│     ├─ src
+│     │  ├─ components
+│     │  ├─ assets
+│     │  ├─ App.jsx
+│     │  ├─ main.jsx
+│     │  └─ index.css
+│     ├─ package.json
+│     ├─ vite.config.js
+│     └─ README.md
 │
-├── Client/
-│ └── chat/
-│ ├── public/
-│ ├── src/
-│ │ ├── components/
-│ │ ├── assets/
-│ │ ├── App.jsx
-│ │ ├── main.jsx
-│ │ └── index.css
-│ ├── package.json
-│ ├── vite.config.js
-│ └── README.md
-│
-└── Server/
-├── index.js
-├── package.json
-├── .env
-└── node_modules/
+└─ Server
+   ├─ index.js
+   ├─ package.json
+   ├─ .env
+   └─ node_modules
+
 
 
 
