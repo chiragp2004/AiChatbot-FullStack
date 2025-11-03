@@ -34,6 +34,8 @@ It provides a smooth chat experience, dynamic responses, and a modern UI — des
 
 ## 📁 Folder Structure
 
+
+
 AiChatbot/
 │
 ├── Client/
@@ -55,8 +57,7 @@ AiChatbot/
 ├── .env
 └── node_modules/
 
-yaml
-Copy code
+
 
 ---
 
